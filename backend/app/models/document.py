@@ -11,10 +11,11 @@ class Document(Base):
     __tablename__ = "documents"
 
     id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
-    twin_id: Mapped[UUID] = mapped_column(ForeignKey("twins.id"), index=True)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id"), index=True)
     filename: Mapped[str] = mapped_column(String(255))
-    status: Mapped[str] = mapped_column(String(32), default="pending")
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=datetime.utcnow)
+    file_type: Mapped[str] = mapped_column(String(16))
+    upload_timestamp: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=datetime.utcnow)
+    storage_path: Mapped[str] = mapped_column(String(1024))
 
-    twin: Mapped["Twin"] = relationship(back_populates="documents")
+    user: Mapped["User"] = relationship(back_populates="documents")
     memories: Mapped[list["Memory"]] = relationship(back_populates="document")

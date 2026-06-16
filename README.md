@@ -48,3 +48,9 @@ docker compose up --build
 - Authentication is not implemented yet, but backend dependencies and frontend auth boundaries are prepared.
 - Domain logic is represented by services and repositories with placeholders.
 - Database migrations are not added yet; SQLAlchemy models are scaffolded for future migrations.
+
+## Document Upload
+
+The backend exposes `POST /api/v1/documents/upload` for multipart uploads of `txt`, `pdf`, and `docx` files.
+
+Uploaded files are stored under `/data/uploads/{user_id}/`, document metadata is written to PostgreSQL, extracted text is chunked, embeddings are generated with `sentence-transformers/all-MiniLM-L6-v2`, and chunks are stored in ChromaDB with document and user metadata.

@@ -1,4 +1,5 @@
 from functools import lru_cache
+from uuid import UUID
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -27,6 +28,10 @@ class Settings(BaseSettings):
 
     jwt_issuer: str = ""
     jwt_audience: str = ""
+
+    upload_root: str = "/data/uploads"
+    default_user_id: UUID = UUID("00000000-0000-0000-0000-000000000001")
+    default_user_email: str = "local-user@digital-twin.dev"
 
 
 @lru_cache

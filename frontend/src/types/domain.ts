@@ -7,9 +7,11 @@ export type TwinRecord = {
 
 export type DocumentRecord = {
   id: string;
+  userId: string;
   filename: string;
-  status: "pending" | "processing" | "ready" | "failed";
-  createdAt: string;
+  fileType: "txt" | "pdf" | "docx";
+  uploadTimestamp: string;
+  storagePath: string;
 };
 
 export type ConversationRecord = {

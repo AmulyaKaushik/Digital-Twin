@@ -16,5 +16,4 @@ class Twin(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=datetime.utcnow)
 
     owner: Mapped["User"] = relationship(back_populates="twins")
-    documents: Mapped[list["Document"]] = relationship(back_populates="twin")
     conversations: Mapped[list["Conversation"]] = relationship(back_populates="twin")

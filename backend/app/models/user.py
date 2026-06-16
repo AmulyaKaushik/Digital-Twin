@@ -15,3 +15,4 @@ class User(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=datetime.utcnow)
 
     twins: Mapped[list["Twin"]] = relationship(back_populates="owner")
+    documents: Mapped[list["Document"]] = relationship(back_populates="user")
