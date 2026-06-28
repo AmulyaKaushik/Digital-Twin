@@ -33,6 +33,9 @@ class Settings(BaseSettings):
     default_user_id: UUID = UUID("00000000-0000-0000-0000-000000000001")
     default_user_email: str = "local-user@digital-twin.dev"
 
+    persona_max_memory_chunks: int = 100
+    persona_max_context_chars: int = 20000
+
 
 @lru_cache
 def get_settings() -> Settings:
